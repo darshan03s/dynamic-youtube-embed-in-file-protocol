@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <body style="margin: 0; padding: 0">
+    <div
+      style="
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        justify-content: center;
+        align-items: center;
+      "
+    >
+      <form onsubmit="handleSubmit(event)">
+        <input name="urlinput" type="url" style="width: 400px" />
+      </form>
+      <iframe
+        id="iframe-embed"
+        style="
+          width: 800px;
+          aspect-ratio: 16/9;
+          border: none;
+          outline: none;
+          box-shadow: none;
+          padding: 0;
+          margin: 0;
+        "
+        src=""
+        frameborder="0"
+        scrolling="no"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <script>
+      function handleSubmit(e) {
+        e.preventDefault();
+
+        const form = e.currentTarget;
+        const formData = new FormData(form);
+        const urlInput = formData.get('urlinput');
+
+        const videoId = new URL(urlInput).searchParams.get('v');
+        if (!videoId) {
+          alert('Invalid YouTube URL');
+          return;
+        }
+
+        const iframe = document.getElementById('iframe-embed');
+
+        iframe.src = `http://localhost:3000?yt=${encodeURIComponent(urlInput)}`;
+      }
+    </script>
+  </body>
+</html>
